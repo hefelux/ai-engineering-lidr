@@ -1,6 +1,6 @@
 # Sanity check de los embeddings
 
-Modelo: `text-embedding-3-small` (1536 dimensiones). Resultados de `scripts/compare.py`, el 2026-11-24. Dentro y fuera del contenedor dieron los mismos valores.
+Modelo: `text-embedding-3-small` (1536 dimensiones). Resultados de `scripts/compare.py`, el 2026-11-24 (en la sesión 8 lo reemplazó `query_examples.py`). Dentro y fuera del contenedor dieron los mismos valores.
 
 | Pareja | Texto 1 | Texto 2 | Se esperaba | Similitud coseno |
 |---|---|---|---|---|

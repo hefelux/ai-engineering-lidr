@@ -122,56 +122,36 @@ Este estimador no tiene resumen acumulativo, anclas, caché ni tier (la sesión 
 
 ## Pipeline de embeddings (sesión 7)
 
-Recibe presupuestos en JSON, los corta en fragmentos (un componente = un fragmento), los vectoriza con `text-embedding-3-small` de OpenAI y devuelve los vectores. No guarda nada, todo queda en memoria.
-Necesita `OPENAI_API_KEY` en el .env.
+Corta los presupuestos JSON en fragmentos (un componente = un fragmento) y los vectoriza con `text-embedding-3-small` de OpenAI. Necesita `OPENAI_API_KEY` en el .env.
 
-- app/embedding_pipeline/schemas.py: Budget, BudgetComponent, Chunk, EmbeddedChunk, IngestRequest e IngestResponse.
+- app/embedding_pipeline/schemas.py: Budget, BudgetComponent, Chunk y EmbeddedChunk.
 - app/embedding_pipeline/chunker.py: JSONStructuralChunker. Cada fragmento lleva arriba el proyecto, el sector, el año y la tecnología principal del presupuesto, y su metadata (budget_id, component_id, client_sector, main_technology, year, complexity, estimated_hours) viaja al lado sin vectorizarse.
 - app/embedding_pipeline/embedder.py: OpenAIEmbedder, de a 100 fragmentos por llamada, con 3 reintentos (1, 2 y 4 segundos) si la API responde 429 y un log `embedding_batch` por lote.
-- app/embedding_pipeline/router.py: `POST /embeddings/ingest`.
-- data/budgets_sample.json: los 15 presupuestos de ejemplo del curso.
+- app/embedding_pipeline/SANITY_CHECK.md: las tres parejas de textos del ejercicio.
 
-### Con Docker
+En la sesión 8 el endpoint pasó a guardar en Postgres y `scripts/compare.py` se reemplazó por `query_examples.py` (ver abajo).
 
-```
-docker compose build servicio_ia
-docker compose up -d servicio_ia
-```
+## Búsqueda semántica con pgvector (sesión 8)
 
-La API queda en http://localhost:8000 y el endpoint se puede probar desde http://localhost:8000/docs.
-
-### Invocar el endpoint
-
-Con los 15 presupuestos de ejemplo:
+Cada presupuesto se guarda como una fila en `documents` y sus componentes como filas en `chunks`, cada una con su vector, en Postgres con pgvector.
 
 ```
-python3 -c "import json; print(json.dumps({'budgets': json.load(open('data/budgets_sample.json'))}))" > /tmp/ingest.json
-curl -X POST http://localhost:8000/embeddings/ingest \
-  -H "Content-Type: application/json" \
-  -d @/tmp/ingest.json
+docker compose up -d
+docker compose run --rm ai_service alembic upgrade head
+docker compose run --rm ai_service python query_examples.py
 ```
 
-Devuelve los 52 fragmentos, cada uno con su vector de 1536 números, y las estadísticas (`total_budgets`, `total_chunks`, `total_tokens` y `estimated_cost_usd`). Si un presupuesto no cumple el schema (por ejemplo un sector que no existe) responde 422, y si falla la API de OpenAI responde 500 con un mensaje genérico (el detalle queda en los logs).
+- `POST /embeddings/ingest` recibe `{"source_path", "document_type", "content"}`, con un presupuesto completo en `content`. En una sola transacción revisa que ese `source_path` no exista, crea el document, corta los fragmentos, pide todos los vectores en una llamada y guarda los chunks. Responde `document_id`, `chunks_created`, `embedding_dimension` e `ingestion_time_ms`. Si el documento ya estaba responde 409 con su `document_id`.
+- `POST /search` recibe `{"query", "k"}` y devuelve los k fragmentos más cercanos por distancia coseno.
+- `query_examples.py` guarda los 17 presupuestos de data/budgets_sample.json (los que ya están dan 409 y se saltan) y corre cinco consultas. Su salida está en output_examples.txt.
 
-### Comparar dos textos
+**Por qué dos tablas y no una.** Un presupuesto produce varios fragmentos. Con una sola tabla, los datos del presupuesto se repetirían en cada fila y podrían quedar distintos entre filas del mismo presupuesto. Con `documents` y `chunks` cada dato está una sola vez, la clave foránea no deja chunks sin su documento y `ON DELETE CASCADE` borra los fragmentos al borrar el presupuesto. Además el duplicado se revisa en una sola fila, por `source_path`.
 
-Dentro del contenedor:
+**Por qué metadata como JSONB en lugar de columnas.** Lo que tienen todos los registros y no cambia (`document_type`, `chunk_type`, las fechas) va en columnas tipadas. Lo que depende del tipo de documento o lo que el chunker puede ir sumando (budget_id, sector, complejidad, horas) va en JSONB, así un campo nuevo no obliga a migrar el esquema. El índice GIN permite buscar dentro del JSONB por contenido (`metadata @> '{"client_sector": "finance"}'`).
 
-```
-docker compose exec servicio_ia python scripts/compare.py \
-  --text-a "OAuth 2.0 authentication backend for fintech" \
-  --text-b "JWT-based authorization service for banking app"
-```
+**Por qué cosine_distance y no L2 ni inner product.** Los vectores de OpenAI vienen normalizados (largo 1). Con vectores así los tres ordenan igual: el producto interno es el coseno, y la distancia L2 al cuadrado es 2 − 2·coseno. Se usa coseno (el operador `<=>`) porque es lo habitual en RAG y porque el índice HNSW que se agrega en directo se construye con `vector_cosine_ops`. Si el operador de la consulta y el del índice no coinciden, Postgres no usa el índice y recorre toda la tabla sin avisar.
 
-Fuera del contenedor (lee el .env de esta carpeta):
-
-```
-uv run python scripts/compare.py \
-  --text-a "OAuth 2.0 authentication backend for fintech" \
-  --text-b "JWT-based authorization service for banking app"
-```
-
-La similitud coseno se calcula a mano, sin numpy. Los resultados de las tres parejas del ejercicio están en app/embedding_pipeline/SANITY_CHECK.md.
+**Por qué no hay índice vectorial todavía.** Con 60 fragmentos, Postgres los compara todos (sequential scan) en alrededor de 1 ms medido con `EXPLAIN ANALYZE`, y el resultado es exacto. Casi todo el `search_time_ms` (unos 400 ms) es la llamada a OpenAI para vectorizar la consulta. Un índice HNSW o IVFFlat da resultados aproximados y tiene parámetros que ajustar, y a esta escala no mejora nada. Además, este es el punto de partida para medir en directo qué cambia con el índice.
 
 ## Formulario con Streamlit
 
@@ -239,6 +219,8 @@ En tests/test_sessions.py están los de la sesión 5, con httpx.AsyncClient y un
 
 En tests/test_stress_metrics.py están las métricas de carga (una que pasa, una que falla y una justo en el límite) y en tests/test_stress_runner.py el runner corriendo en el mismo proceso con un LLM falso.
 
+En tests/test_pgvector.py están los de la sesión 8, con un embedder falso y una base aparte (`estimator_test`) en el Postgres de docker-compose, así que antes hay que correr `docker compose up -d postgres` (si Postgres no está, se saltan): el ingest guarda el documento y sus chunks con una sola llamada al embedder, el duplicado da 409, si el embedder falla no queda ningún documento, y /search devuelve los k más cercanos ordenados por distancia.
+
 Hay un workflow en .github/workflows/ci.yml para correrlos en GitHub Actions.
 
 ## Estructura
@@ -257,7 +239,9 @@ Hay un workflow en .github/workflows/ci.yml para correrlos en GitHub Actions.
 - app/prompts/metadata_extractor.j2: prompt del extractor
 - streamlit_app.py: la conversación con Streamlit
 - evals/stress/: las pruebas de carga de la sesión 6 (escenarios, PDF, métricas, runner, resultados y reporte)
-- app/embedding_pipeline/: el pipeline de embeddings de la sesión 7 (schemas, chunker, embedder, router y SANITY_CHECK.md)
-- scripts/compare.py: similitud coseno entre dos textos
-- data/budgets_sample.json: presupuestos de ejemplo para el pipeline
-- Dockerfile y compose.yaml: la API en el servicio servicio_ia
+- app/embedding_pipeline/: el pipeline de embeddings (schemas, chunker, embedder, models con las tablas, router con /embeddings/ingest, search con /search y SANITY_CHECK.md)
+- app/db.py: la conexión a Postgres y la sesión por petición
+- alembic/: migraciones (versions/0001_initial_schema.py crea la extensión vector y las tablas)
+- query_examples.py y output_examples.txt: las cinco consultas de ejemplo y su salida
+- data/budgets_sample.json: los 17 presupuestos de ejemplo del programa
+- Dockerfile y docker-compose.yml: la API en el servicio ai_service y Postgres con pgvector en postgres

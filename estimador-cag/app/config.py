@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     # Donde corre la API (la usa el formulario de Streamlit)
     api_url: str = "http://localhost:8000"
 
+    # Postgres con pgvector (en Docker la define docker-compose.yml)
+    database_url: str = "postgresql+asyncpg://estimator:estimator@localhost:5432/estimator"
+
     # Turnos (pregunta + respuesta) que se guardan por sesion
     max_turns: int = 6
 

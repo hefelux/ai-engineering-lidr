@@ -4,18 +4,12 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from fastapi.testclient import TestClient
-from openai import APIConnectionError, RateLimitError
+from openai import RateLimitError
 
 from app.embedding_pipeline import embedder as embedder_module
-from app.embedding_pipeline import router as router_module
 from app.embedding_pipeline.chunker import JSONStructuralChunker
 from app.embedding_pipeline.embedder import OpenAIEmbedder
 from app.embedding_pipeline.schemas import Budget
-from app.main import app
-from scripts.compare import cosine_similarity
-
-client = TestClient(app)
 
 BUDGETS = json.loads(Path("data/budgets_sample.json").read_text())
 
@@ -87,41 +81,3 @@ def test_despues_de_tres_reintentos_sigue_el_error(monkeypatch):
     with pytest.raises(RateLimitError):
         embedder.embed_one("hola")
     assert waits == [1, 2, 4]
-
-
-def test_ingest_responde_fragmentos_y_estadisticas(monkeypatch):
-    monkeypatch.setattr(router_module, "OpenAIEmbedder", lambda: fake_embedder()[0])
-
-    response = client.post("/embeddings/ingest", json={"budgets": BUDGETS[:2]})
-
-    assert response.status_code == 200
-    body = response.json()
-    assert body["stats"]["total_budgets"] == 2
-    assert body["stats"]["total_chunks"] == len(body["chunks"])
-    assert len(body["chunks"][0]["embedding"]) == 1536
-
-
-def test_ingest_422_si_el_sector_no_existe():
-    budget = json.loads(json.dumps(BUDGETS[0]))
-    budget["client_metadata"]["sector"] = "gaming"
-
-    response = client.post("/embeddings/ingest", json={"budgets": [budget]})
-    assert response.status_code == 422
-
-
-def test_ingest_500_con_mensaje_generico(monkeypatch):
-    class Broken:
-        def embed_many(self, chunks):
-            raise APIConnectionError(request=httpx.Request("POST", "https://api.openai.com"))
-
-    monkeypatch.setattr(router_module, "OpenAIEmbedder", lambda: Broken())
-
-    response = client.post("/embeddings/ingest", json={"budgets": BUDGETS[:1]})
-    assert response.status_code == 500
-    assert response.json() == {"detail": "No se pudieron generar los embeddings."}
-
-
-def test_coseno_a_mano():
-    assert cosine_similarity([1, 0], [1, 0]) == pytest.approx(1.0)
-    assert cosine_similarity([1, 0], [0, 1]) == pytest.approx(0.0)
-    assert cosine_similarity([1, 2, 3], [2, 4, 6]) == pytest.approx(1.0)
