@@ -1,0 +1,1173 @@
+{
+  "api": "http://localhost:8001",
+  "transcript": "02_ambiguous.txt",
+  "step1": {
+    "model": "text-embedding-3-small",
+    "dimension": 1536,
+    "norm": 1.0003498345455109,
+    "first": 0.00624847412109375,
+    "last": 0.0190277099609375,
+    "tokens": 890,
+    "chars": 2854
+  },
+  "step2": {
+    "query": "Reunión exploratoria — sin título claro todavía\nCliente: Rubén Castaño (gerente, Casa Castaño — tienda de productos gourmet)\nConsultor: equipo de estimación\nFecha: primera toma de contacto\n\n[00:00:08] Consultor: Buenas, Rubén. Cuéntame, ¿qué os ronda por la cabeza?\n\n[00:00:15] Rubén: Pues mira, es que llevamos dándole vueltas un tiempo y no sé muy bien por dónde\nempezar, por eso os hemos llamado. Tenemos la tienda física de toda la vida, la de mi padre, llevamos\ncon ella desde el noventa y dos. Conservas, vinos, aceite, esas cosas. Y claro, vemos que el mundo va\npor otro lado y que hay que dar el salto, pero no tenemos ni idea de tecnología, ¿eh?, te lo digo ya.\n\n[00:01:02] Consultor: Sin problema, para eso estamos. ¿Qué te gustaría conseguir?\n\n[00:01:09] Rubén: A ver, lo ideal sería vender por internet, eso seguro. Que la gente entre, vea los\nproductos y compre, ¿no? Pero también... mira, mi sobrina, que de esto sabe más que yo, me dice que\nlo importante hoy es fidelizar. Que un cliente que repite vale más que diez que vienen una vez. Y yo\npienso, pues igual algo de puntos, o un club, no sé, que la gente acumule y luego canjee. Eso me\ngustaría. Aunque tampoco quiero liarlo mucho al principio, ¿eh?\n\n[00:02:05] Consultor: Vale. ¿Y cómo te imaginas el día a día gestionándolo?\n\n[00:02:12] Rubén: Pues eso es lo otro. Yo necesito ver qué se vende. Un panel, algo donde yo entre\npor la mañana con el café y vea los pedidos del día, lo que más se mueve, el stock... que ahora lo\nllevo en un cuaderno, te lo juro. Mi mujer me dice que parezco del siglo pasado. Algo visual, con sus\ngráficas, para tomar decisiones. Eso lo veo clarísimo, lo del panel de control.\n\n[00:03:01] Rubén: Ah, y oye, una cosa importante: que la gente pueda pagar con tarjeta, claro. Eso es\nfundamental, que el pago sea fácil y seguro, que no se me vayan en el último paso. He oído que mucha\ngente llena el carrito y luego no paga, y eso no puede ser.\n\n[00:03:40] Consultor: Totalmente. ¿Tenéis volumen previsto, mercados, algo de eso?\n\n[00:03:47] Rubén: Uf, pues no sabría decirte. España de momento, supongo. Aunque un primo en Francia\nme dice que allí los productos españoles se venden solos, así que quién sabe, igual más adelante.\nPero no me hagas mucho caso con eso. Y mira, también pensaba... no sé si es mucho pedir, pero estaría\nbien mandar un correo cuando alguien compra, para que sepa que va su pedido. Detalles, ¿sabes? Que el\ncliente se sienta atendido como en la tienda de siempre.\n\n[00:04:35] Rubén: En fin, que tampoco quiero marearos. Que sé que esto es un mundo. Lo que necesito\nes que me digáis vosotros, que sois los que sabéis, qué se puede hacer y más o menos cuánto cuesta.\nYo de presupuestos de software ni idea, ¿eh? Decidme un número y vemos.\n\n[00:05:02] Consultor: Tranquilo, Rubén, lo recogemos y te volvemos con una propuesta. Gracias.\n",
+    "k": 5,
+    "search_time_ms": 975,
+    "results": [
+      {
+        "chunk_id": 16,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Product catalog API\nDescription: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch.\nTech stack: node, graphql, elasticsearch\nComplexity: medium\nEstimated hours: 150",
+        "distance": 0.6083066308342473,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "medium",
+          "component_id": "CATALOG-001",
+          "client_sector": "ecommerce",
+          "estimated_hours": 150,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 17,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Cart and checkout service\nDescription: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider.\nTech stack: node, redis, postgresql\nComplexity: high\nEstimated hours: 140",
+        "distance": 0.6138080716229155,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "high",
+          "component_id": "CART-002",
+          "client_sector": "ecommerce",
+          "estimated_hours": 140,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 18,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Personalized recommendations\nDescription: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages.\nTech stack: node, redis\nComplexity: medium\nEstimated hours: 110",
+        "distance": 0.6372643160961534,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "medium",
+          "component_id": "RECO-003",
+          "client_sector": "ecommerce",
+          "estimated_hours": 110,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 19,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Storefront PWA\nDescription: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.\nTech stack: next_js, react\nComplexity: low\nEstimated hours: 60",
+        "distance": 0.6387523875679575,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "low",
+          "component_id": "STORE-004",
+          "client_sector": "ecommerce",
+          "estimated_hours": 60,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 27,
+        "document_id": 8,
+        "chunk_type": "budget_component",
+        "content": "[Project: Fashion returns management and resale portal]\n[Client sector: ecommerce | Year: 2023 | Main tech: dotnet]\n\nComponent: Returns portal\nDescription: Self-service returns portal with label generation, reason capture and automatic restock or resale routing.\nTech stack: dotnet, sqlserver\nComplexity: medium\nEstimated hours: 140",
+        "distance": 0.6443960372171129,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-008",
+          "complexity": "medium",
+          "component_id": "RET-001",
+          "client_sector": "ecommerce",
+          "estimated_hours": 140,
+          "main_technology": "dotnet"
+        }
+      }
+    ]
+  },
+  "wide_k50": {
+    "query": "Reunión exploratoria — sin título claro todavía\nCliente: Rubén Castaño (gerente, Casa Castaño — tienda de productos gourmet)\nConsultor: equipo de estimación\nFecha: primera toma de contacto\n\n[00:00:08] Consultor: Buenas, Rubén. Cuéntame, ¿qué os ronda por la cabeza?\n\n[00:00:15] Rubén: Pues mira, es que llevamos dándole vueltas un tiempo y no sé muy bien por dónde\nempezar, por eso os hemos llamado. Tenemos la tienda física de toda la vida, la de mi padre, llevamos\ncon ella desde el noventa y dos. Conservas, vinos, aceite, esas cosas. Y claro, vemos que el mundo va\npor otro lado y que hay que dar el salto, pero no tenemos ni idea de tecnología, ¿eh?, te lo digo ya.\n\n[00:01:02] Consultor: Sin problema, para eso estamos. ¿Qué te gustaría conseguir?\n\n[00:01:09] Rubén: A ver, lo ideal sería vender por internet, eso seguro. Que la gente entre, vea los\nproductos y compre, ¿no? Pero también... mira, mi sobrina, que de esto sabe más que yo, me dice que\nlo importante hoy es fidelizar. Que un cliente que repite vale más que diez que vienen una vez. Y yo\npienso, pues igual algo de puntos, o un club, no sé, que la gente acumule y luego canjee. Eso me\ngustaría. Aunque tampoco quiero liarlo mucho al principio, ¿eh?\n\n[00:02:05] Consultor: Vale. ¿Y cómo te imaginas el día a día gestionándolo?\n\n[00:02:12] Rubén: Pues eso es lo otro. Yo necesito ver qué se vende. Un panel, algo donde yo entre\npor la mañana con el café y vea los pedidos del día, lo que más se mueve, el stock... que ahora lo\nllevo en un cuaderno, te lo juro. Mi mujer me dice que parezco del siglo pasado. Algo visual, con sus\ngráficas, para tomar decisiones. Eso lo veo clarísimo, lo del panel de control.\n\n[00:03:01] Rubén: Ah, y oye, una cosa importante: que la gente pueda pagar con tarjeta, claro. Eso es\nfundamental, que el pago sea fácil y seguro, que no se me vayan en el último paso. He oído que mucha\ngente llena el carrito y luego no paga, y eso no puede ser.\n\n[00:03:40] Consultor: Totalmente. ¿Tenéis volumen previsto, mercados, algo de eso?\n\n[00:03:47] Rubén: Uf, pues no sabría decirte. España de momento, supongo. Aunque un primo en Francia\nme dice que allí los productos españoles se venden solos, así que quién sabe, igual más adelante.\nPero no me hagas mucho caso con eso. Y mira, también pensaba... no sé si es mucho pedir, pero estaría\nbien mandar un correo cuando alguien compra, para que sepa que va su pedido. Detalles, ¿sabes? Que el\ncliente se sienta atendido como en la tienda de siempre.\n\n[00:04:35] Rubén: En fin, que tampoco quiero marearos. Que sé que esto es un mundo. Lo que necesito\nes que me digáis vosotros, que sois los que sabéis, qué se puede hacer y más o menos cuánto cuesta.\nYo de presupuestos de software ni idea, ¿eh? Decidme un número y vemos.\n\n[00:05:02] Consultor: Tranquilo, Rubén, lo recogemos y te volvemos con una propuesta. Gracias.\n",
+    "k": 50,
+    "search_time_ms": 1026,
+    "results": [
+      {
+        "chunk_id": 16,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Product catalog API\nDescription: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch.\nTech stack: node, graphql, elasticsearch\nComplexity: medium\nEstimated hours: 150",
+        "distance": 0.6082592945091121,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "medium",
+          "component_id": "CATALOG-001",
+          "client_sector": "ecommerce",
+          "estimated_hours": 150,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 17,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Cart and checkout service\nDescription: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider.\nTech stack: node, redis, postgresql\nComplexity: high\nEstimated hours: 140",
+        "distance": 0.6137630386684031,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "high",
+          "component_id": "CART-002",
+          "client_sector": "ecommerce",
+          "estimated_hours": 140,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 18,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Personalized recommendations\nDescription: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages.\nTech stack: node, redis\nComplexity: medium\nEstimated hours: 110",
+        "distance": 0.637196015391474,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "medium",
+          "component_id": "RECO-003",
+          "client_sector": "ecommerce",
+          "estimated_hours": 110,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 19,
+        "document_id": 5,
+        "chunk_type": "budget_component",
+        "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Storefront PWA\nDescription: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.\nTech stack: next_js, react\nComplexity: low\nEstimated hours: 60",
+        "distance": 0.6386685716313868,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-005",
+          "complexity": "low",
+          "component_id": "STORE-004",
+          "client_sector": "ecommerce",
+          "estimated_hours": 60,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 27,
+        "document_id": 8,
+        "chunk_type": "budget_component",
+        "content": "[Project: Fashion returns management and resale portal]\n[Client sector: ecommerce | Year: 2023 | Main tech: dotnet]\n\nComponent: Returns portal\nDescription: Self-service returns portal with label generation, reason capture and automatic restock or resale routing.\nTech stack: dotnet, sqlserver\nComplexity: medium\nEstimated hours: 140",
+        "distance": 0.6443199281564495,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-008",
+          "complexity": "medium",
+          "component_id": "RET-001",
+          "client_sector": "ecommerce",
+          "estimated_hours": 140,
+          "main_technology": "dotnet"
+        }
+      },
+      {
+        "chunk_id": 26,
+        "document_id": 7,
+        "chunk_type": "budget_component",
+        "content": "[Project: Grocery delivery app with slot booking and route optimization]\n[Client sector: ecommerce | Year: 2024 | Main tech: go]\n\nComponent: Real-time inventory sync\nDescription: Near-real-time inventory synchronization from store systems with out-of-stock substitution suggestions.\nTech stack: go, kafka\nComplexity: medium\nEstimated hours: 120",
+        "distance": 0.6516999915188582,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-007",
+          "complexity": "medium",
+          "component_id": "INV-003",
+          "client_sector": "ecommerce",
+          "estimated_hours": 120,
+          "main_technology": "go"
+        }
+      },
+      {
+        "chunk_id": 60,
+        "document_id": 17,
+        "chunk_type": "budget_component",
+        "content": "[Project: Bare-bones e-commerce MVP scoped in one-line tickets]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Admin page\nDescription: Edit products.\nTech stack: node\nComplexity: low\nEstimated hours: 28",
+        "distance": 0.6563974915582149,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-017",
+          "complexity": "low",
+          "component_id": "MVP-006",
+          "client_sector": "ecommerce",
+          "estimated_hours": 28,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 58,
+        "document_id": 17,
+        "chunk_type": "budget_component",
+        "content": "[Project: Bare-bones e-commerce MVP scoped in one-line tickets]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Checkout\nDescription: Pay with card.\nTech stack: node\nComplexity: medium\nEstimated hours: 40",
+        "distance": 0.6566751827946158,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-017",
+          "complexity": "medium",
+          "component_id": "MVP-004",
+          "client_sector": "ecommerce",
+          "estimated_hours": 40,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 56,
+        "document_id": 17,
+        "chunk_type": "budget_component",
+        "content": "[Project: Bare-bones e-commerce MVP scoped in one-line tickets]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Product list\nDescription: List products.\nTech stack: node\nComplexity: low\nEstimated hours: 20",
+        "distance": 0.6578883634468708,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-017",
+          "complexity": "low",
+          "component_id": "MVP-002",
+          "client_sector": "ecommerce",
+          "estimated_hours": 20,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 38,
+        "document_id": 11,
+        "chunk_type": "budget_component",
+        "content": "[Project: Pharmacy inventory and prescription fulfillment system]\n[Client sector: healthcare | Year: 2023 | Main tech: java_spring]\n\nComponent: Inventory and reorder\nDescription: Lot-and-expiry-aware inventory with automatic reorder points and supplier purchase orders.\nTech stack: java_spring, postgresql\nComplexity: medium\nEstimated hours: 140",
+        "distance": 0.6665389535538959,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-011",
+          "complexity": "medium",
+          "component_id": "STOCK-002",
+          "client_sector": "healthcare",
+          "estimated_hours": 140,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 57,
+        "document_id": 17,
+        "chunk_type": "budget_component",
+        "content": "[Project: Bare-bones e-commerce MVP scoped in one-line tickets]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Cart\nDescription: Add to cart.\nTech stack: node\nComplexity: low\nEstimated hours: 24",
+        "distance": 0.667303844915794,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-017",
+          "complexity": "low",
+          "component_id": "MVP-003",
+          "client_sector": "ecommerce",
+          "estimated_hours": 24,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 12,
+        "document_id": 3,
+        "chunk_type": "budget_component",
+        "content": "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Merchant dashboard\nDescription: Merchant-facing dashboard for transaction search, refunds and payout tracking.\nTech stack: react, java_spring\nComplexity: low\nEstimated hours: 60",
+        "distance": 0.6681986697189424,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-003",
+          "complexity": "low",
+          "component_id": "DASH-004",
+          "client_sector": "finance",
+          "estimated_hours": 60,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 25,
+        "document_id": 7,
+        "chunk_type": "budget_component",
+        "content": "[Project: Grocery delivery app with slot booking and route optimization]\n[Client sector: ecommerce | Year: 2024 | Main tech: go]\n\nComponent: Route optimization service\nDescription: Vehicle routing optimization that batches orders into delivery runs minimizing distance under time-window and capacity constraints.\nTech stack: go\nComplexity: high\nEstimated hours: 180",
+        "distance": 0.6687806056718038,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-007",
+          "complexity": "high",
+          "component_id": "ROUTE-002",
+          "client_sector": "ecommerce",
+          "estimated_hours": 180,
+          "main_technology": "go"
+        }
+      },
+      {
+        "chunk_id": 52,
+        "document_id": 15,
+        "chunk_type": "budget_component",
+        "content": "[Project: Energy grid monitoring and demand-response platform]\n[Client sector: industrial | Year: 2024 | Main tech: java_spring]\n\nComponent: Load forecasting service\nDescription: Short-term load forecasting per substation feeding the demand-response scheduler.\nTech stack: java_spring\nComplexity: medium\nEstimated hours: 140",
+        "distance": 0.6705456394395936,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-015",
+          "complexity": "medium",
+          "component_id": "FORECAST-003",
+          "client_sector": "industrial",
+          "estimated_hours": 140,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 24,
+        "document_id": 7,
+        "chunk_type": "budget_component",
+        "content": "[Project: Grocery delivery app with slot booking and route optimization]\n[Client sector: ecommerce | Year: 2024 | Main tech: go]\n\nComponent: Delivery slot booking\nDescription: Capacity-aware delivery slot service with optimistic locking to prevent overbooking and dynamic pricing for peak windows.\nTech stack: go, postgresql, redis\nComplexity: medium\nEstimated hours: 120",
+        "distance": 0.6709612177737556,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-007",
+          "complexity": "medium",
+          "component_id": "SLOT-001",
+          "client_sector": "ecommerce",
+          "estimated_hours": 120,
+          "main_technology": "go"
+        }
+      },
+      {
+        "chunk_id": 46,
+        "document_id": 14,
+        "chunk_type": "budget_component",
+        "content": "[Project: Warehouse management system with automated guided vehicle coordination]\n[Client sector: industrial | Year: 2023 | Main tech: go]\n\nComponent: Warehouse management core\nDescription: Inventory, putaway and picking management with wave planning and barcode/RFID scanning support.\nTech stack: go, postgresql\nComplexity: high\nEstimated hours: 220",
+        "distance": 0.6752914192274975,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-014",
+          "complexity": "high",
+          "component_id": "WMS-001",
+          "client_sector": "industrial",
+          "estimated_hours": 220,
+          "main_technology": "go"
+        }
+      },
+      {
+        "chunk_id": 32,
+        "document_id": 9,
+        "chunk_type": "budget_component",
+        "content": "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Telemedicine video sessions\nDescription: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nTech stack: python_django, webrtc\nComplexity: high\nEstimated hours: 160",
+        "distance": 0.6820001663303582,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-009",
+          "complexity": "high",
+          "component_id": "VIDEO-003",
+          "client_sector": "healthcare",
+          "estimated_hours": 160,
+          "main_technology": "python_django"
+        }
+      },
+      {
+        "chunk_id": 53,
+        "document_id": 16,
+        "chunk_type": "budget_component",
+        "content": "[Project: Decomposition of a monolithic core banking platform into domain services]\n[Client sector: finance | Year: 2024 | Main tech: java_spring]\n\nComponent: Core banking ledger extraction and strangler migration\nDescription: This component covers the full extraction of the general ledger, posting engine, and balance computation logic out of the existing thirty-year-old COBOL and PL/SQL monolith into a new event-sourced Java service, executed under a strangler-fig pattern so that the legacy system and the new service run side by side for the entire duration of the migration without any downtime for the retail and corporate banking channels. The work begins with a complete reverse-engineering exercise: the team must read and document the approximately four hundred stored procedures that currently implement double-entry bookkeeping, interest accrual, fee calculation, end-of-day batch settlement, and regulatory provisioning, because none of this logic is documented anywhere except in the code itself and in the heads of two engineers who are scheduled to retire within the year. Each stored procedure is catalogued, its inputs and outputs are characterised, its side effects on the forty-seven tables of the ledger schema are mapped, and a golden-master test harness is built that captures the exact byte-level output of the legacy system for a representative sample of one hundred thousand historical transactions spanning fifteen years, including leap-year edge cases, currency redenomination events, negative-interest-rate periods, and the migration from peseta to euro that still leaves residual rounding artefacts in some long-lived accounts. Once the golden master is in place, the new service is built incrementally: first the read path, exposing balances and statements through a versioned REST and gRPC API backed by a read model projected from an append-only event store, validated continuously against the legacy system through a shadow-traffic comparison layer that replays every production read against both systems and alerts on any divergence beyond a configurable tolerance of one cent. Then the write path is migrated account-product by account-product, starting with the simplest demand-deposit accounts and progressing through savings products, term deposits, revolving credit lines, mortgages with complex amortisation schedules, and finally the syndicated corporate facilities that involve multiple currencies, participation tranches, and bespoke fee structures negotiated per client. Every write is dual-written to both systems during a bake-in period, with the legacy system remaining the system of record until the new service has demonstrated bit-for-bit equivalence over a full quarterly close including the statutory regulatory reporting run that feeds the central bank. The component also includes the design and implementation of the event schema and its evolution strategy, since financial events are immutable and must be replayable decades into the future for audit and dispute resolution: this means a carefully versioned Avro schema registry, upcasting functions for every schema change, and a documented compatibility policy. Idempotency is mandatory throughout, because the upstream channels retry aggressively and a duplicated posting in a banking ledger is a regulatory incident, so every command carries a client-generated idempotency key that is deduplicated at the boundary and the deduplication window is sized to survive the longest plausible network partition. Observability is treated as a first-class deliverable: distributed tracing across the strangler boundary, business-level metrics for posting latency and end-of-day completion time, and a reconciliation dashboard that the finance operations team uses every morning to confirm that the two systems agreed overnight. The component further includes a comprehensive data migration plan for the historical balances, a cutover runbook with explicit rollback gates at each stage, a parallel-run sign-off protocol requiring the chief financial officer and the head of regulatory reporting to approve before the legacy write path is finally disabled, and a decommissioning plan for the COBOL programs that includes archival of the source code and the batch job control language for the seven-year retention period mandated by the regulator. Finally, the estimate accounts for the substantial coordination overhead of working against a live banking system: change windows are restricted to weekend nights, every deployment requires a separate approval from the operational risk committee, penetration testing must be repeated after each major milestone, and the team must maintain a frozen replica of the production environment for forensic replay in case any discrepancy is detected after cutover. Beyond the ledger itself, the component absorbs a long tail of cross-cutting concerns that a naive estimate would miss entirely. Currency handling must support the full ISO 4217 set with per-currency rounding rules, half-even versus half-up banker's rounding depending on the product, and a pluggable foreign-exchange rate source with intraday revaluation for multi-currency corporate accounts; every rounding decision is logged so that a treasury auditor can reconstruct exactly why a given cent landed where it did. Interest accrual is its own subsystem: daily accrual with multiple day-count conventions, tiered and stepped rates, promotional introductory rates that expire on calendar boundaries, retroactive rate corrections that must be reposted without rewriting history, and the negative-rate handling that European banks had to retrofit and that breaks many off-the-shelf engines. Fee logic is similarly intricate, spanning maintenance fees with balance-based waivers, transaction fees with monthly free-allowance buckets, overdraft fees with cooling-off windows mandated by consumer-protection regulation, and bespoke fee waivers negotiated for private-banking clients that must be encoded as data, not as code, so that a product manager can change them without a release. The posting engine must enforce the bank's chart of accounts and its hierarchy of control accounts, guaranteeing that every business transaction nets to zero across debit and credit legs even when a single customer action fans out into a dozen internal postings across suspense, clearing, interest-payable, and tax-withholding accounts. End-of-day processing is a hard real-time deadline: the entire book must be closed, revalued, and reconciled before the regulatory reporting window opens, which means the new service has to beat the legacy batch on wall-clock time while producing identical figures, and the team must build a performance test that replays a peak-volume day at two-times speed to prove headroom. Security and segregation of duties are pervasive: maker-checker workflows on any manual adjustment, immutable audit logging of every privileged action, field-level encryption of account identifiers at rest, and a key-rotation procedure that does not require re-encrypting the entire historical store. The component also includes onboarding and knowledge-transfer sessions with the two retiring engineers, recorded and transcribed, because their tacit knowledge is the single largest project risk; a glossary of the bank's idiosyncratic terminology; and a decision log capturing every place where the new system deliberately diverges from a legacy behaviour that was itself a bug, each such divergence signed off by the business owner so that nobody later mistakes an intentional fix for a regression.\nTech stack: java_spring, kafka, postgresql, oracle, cobol\nComplexity: high\nEstimated hours: 520",
+        "distance": 0.6862968977192532,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-016",
+          "complexity": "high",
+          "component_id": "MONO-001",
+          "client_sector": "finance",
+          "estimated_hours": 520,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 21,
+        "document_id": 6,
+        "chunk_type": "budget_component",
+        "content": "[Project: Multi-vendor marketplace with vendor payouts and dispute handling]\n[Client sector: ecommerce | Year: 2023 | Main tech: ruby_on_rails]\n\nComponent: Split order management\nDescription: Order splitting across vendors, per-vendor fulfillment state machines and customer-facing consolidated order tracking.\nTech stack: ruby_on_rails, sidekiq, postgresql\nComplexity: high\nEstimated hours: 170",
+        "distance": 0.6876718977948809,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-006",
+          "complexity": "high",
+          "component_id": "ORDER-002",
+          "client_sector": "ecommerce",
+          "estimated_hours": 170,
+          "main_technology": "ruby_on_rails"
+        }
+      },
+      {
+        "chunk_id": 59,
+        "document_id": 17,
+        "chunk_type": "budget_component",
+        "content": "[Project: Bare-bones e-commerce MVP scoped in one-line tickets]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Order email\nDescription: Send receipt.\nTech stack: node\nComplexity: low\nEstimated hours: 12",
+        "distance": 0.6902414862373014,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-017",
+          "complexity": "low",
+          "component_id": "MVP-005",
+          "client_sector": "ecommerce",
+          "estimated_hours": 12,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 28,
+        "document_id": 8,
+        "chunk_type": "budget_component",
+        "content": "[Project: Fashion returns management and resale portal]\n[Client sector: ecommerce | Year: 2023 | Main tech: dotnet]\n\nComponent: Item grading workflow\nDescription: Warehouse grading workflow that classifies returned items and assigns resale price tiers.\nTech stack: dotnet\nComplexity: low\nEstimated hours: 100",
+        "distance": 0.6923173977277445,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-008",
+          "complexity": "low",
+          "component_id": "GRADE-002",
+          "client_sector": "ecommerce",
+          "estimated_hours": 100,
+          "main_technology": "dotnet"
+        }
+      },
+      {
+        "chunk_id": 55,
+        "document_id": 17,
+        "chunk_type": "budget_component",
+        "content": "[Project: Bare-bones e-commerce MVP scoped in one-line tickets]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Login page\nDescription: Email and password login.\nTech stack: node\nComplexity: low\nEstimated hours: 16",
+        "distance": 0.6926376364061748,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-017",
+          "complexity": "low",
+          "component_id": "MVP-001",
+          "client_sector": "ecommerce",
+          "estimated_hours": 16,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 49,
+        "document_id": 14,
+        "chunk_type": "budget_component",
+        "content": "[Project: Warehouse management system with automated guided vehicle coordination]\n[Client sector: industrial | Year: 2023 | Main tech: go]\n\nComponent: Operations KPI reporting\nDescription: Throughput, accuracy and utilization reporting with shift-level rollups.\nTech stack: go\nComplexity: low\nEstimated hours: 50",
+        "distance": 0.6928875594491748,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-014",
+          "complexity": "low",
+          "component_id": "KPI-004",
+          "client_sector": "industrial",
+          "estimated_hours": 50,
+          "main_technology": "go"
+        }
+      },
+      {
+        "chunk_id": 29,
+        "document_id": 8,
+        "chunk_type": "budget_component",
+        "content": "[Project: Fashion returns management and resale portal]\n[Client sector: ecommerce | Year: 2023 | Main tech: dotnet]\n\nComponent: Resale listing sync\nDescription: Synchronization of graded resale items to the secondary storefront with availability and pricing updates.\nTech stack: dotnet, sqlserver\nComplexity: low\nEstimated hours: 60",
+        "distance": 0.6931099012869928,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-008",
+          "complexity": "low",
+          "component_id": "RESALE-003",
+          "client_sector": "ecommerce",
+          "estimated_hours": 60,
+          "main_technology": "dotnet"
+        }
+      },
+      {
+        "chunk_id": 47,
+        "document_id": 14,
+        "chunk_type": "budget_component",
+        "content": "[Project: Warehouse management system with automated guided vehicle coordination]\n[Client sector: industrial | Year: 2023 | Main tech: go]\n\nComponent: AGV coordination service\nDescription: Coordination service that assigns tasks to automated guided vehicles, manages traffic on shared aisles and recovers from stalls.\nTech stack: go, grpc\nComplexity: high\nEstimated hours: 240",
+        "distance": 0.6951888740151275,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-014",
+          "complexity": "high",
+          "component_id": "AGV-002",
+          "client_sector": "industrial",
+          "estimated_hours": 240,
+          "main_technology": "go"
+        }
+      },
+      {
+        "chunk_id": 48,
+        "document_id": 14,
+        "chunk_type": "budget_component",
+        "content": "[Project: Warehouse management system with automated guided vehicle coordination]\n[Client sector: industrial | Year: 2023 | Main tech: go]\n\nComponent: Yard and dock scheduling\nDescription: Dock-door appointment scheduling and yard movement tracking to reduce trailer dwell time.\nTech stack: go, postgresql\nComplexity: medium\nEstimated hours: 110",
+        "distance": 0.6977324004552649,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-014",
+          "complexity": "medium",
+          "component_id": "YARD-003",
+          "client_sector": "industrial",
+          "estimated_hours": 110,
+          "main_technology": "go"
+        }
+      },
+      {
+        "chunk_id": 15,
+        "document_id": 4,
+        "chunk_type": "budget_component",
+        "content": "[Project: Robo-advisor portfolio rebalancing platform]\n[Client sector: finance | Year: 2024 | Main tech: python_fastapi]\n\nComponent: Client onboarding and risk profiling\nDescription: Questionnaire-driven risk profiling that maps a client to a model portfolio and persists the suitability record.\nTech stack: python_fastapi, postgresql\nComplexity: low\nEstimated hours: 80",
+        "distance": 0.6993058531622478,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-004",
+          "complexity": "low",
+          "component_id": "ONB-003",
+          "client_sector": "finance",
+          "estimated_hours": 80,
+          "main_technology": "python_fastapi"
+        }
+      },
+      {
+        "chunk_id": 9,
+        "document_id": 3,
+        "chunk_type": "budget_component",
+        "content": "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Payment gateway core\nDescription: High-throughput payment authorization and capture service with idempotency keys, retry semantics and pluggable acquirer adapters.\nTech stack: java_spring, kafka, postgresql\nComplexity: high\nEstimated hours: 220",
+        "distance": 0.7004389983523994,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-003",
+          "complexity": "high",
+          "component_id": "GATE-001",
+          "client_sector": "finance",
+          "estimated_hours": 220,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 37,
+        "document_id": 11,
+        "chunk_type": "budget_component",
+        "content": "[Project: Pharmacy inventory and prescription fulfillment system]\n[Client sector: healthcare | Year: 2023 | Main tech: java_spring]\n\nComponent: Prescription intake and validation\nDescription: Electronic prescription intake with drug-interaction checks, dosage validation and pharmacist review queue.\nTech stack: java_spring, postgresql\nComplexity: high\nEstimated hours: 170",
+        "distance": 0.7011119947185815,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-011",
+          "complexity": "high",
+          "component_id": "RX-001",
+          "client_sector": "healthcare",
+          "estimated_hours": 170,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 23,
+        "document_id": 6,
+        "chunk_type": "budget_component",
+        "content": "[Project: Multi-vendor marketplace with vendor payouts and dispute handling]\n[Client sector: ecommerce | Year: 2023 | Main tech: ruby_on_rails]\n\nComponent: Dispute and refund handling\nDescription: Buyer-seller dispute workflow with evidence upload, SLA timers and partial refund support.\nTech stack: ruby_on_rails\nComplexity: medium\nEstimated hours: 100",
+        "distance": 0.702581823277764,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-006",
+          "complexity": "medium",
+          "component_id": "DISP-004",
+          "client_sector": "ecommerce",
+          "estimated_hours": 100,
+          "main_technology": "ruby_on_rails"
+        }
+      },
+      {
+        "chunk_id": 50,
+        "document_id": 15,
+        "chunk_type": "budget_component",
+        "content": "[Project: Energy grid monitoring and demand-response platform]\n[Client sector: industrial | Year: 2024 | Main tech: java_spring]\n\nComponent: Smart meter data pipeline\nDescription: Ingestion and validation of smart-meter interval data at scale, with gap filling and unit normalization.\nTech stack: java_spring, kafka, cassandra\nComplexity: high\nEstimated hours: 200",
+        "distance": 0.7027577254164548,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-015",
+          "complexity": "high",
+          "component_id": "METER-001",
+          "client_sector": "industrial",
+          "estimated_hours": 200,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 14,
+        "document_id": 4,
+        "chunk_type": "budget_component",
+        "content": "[Project: Robo-advisor portfolio rebalancing platform]\n[Client sector: finance | Year: 2024 | Main tech: python_fastapi]\n\nComponent: Market data ingestion\nDescription: Scheduled ingestion of end-of-day prices and corporate actions from a market data vendor with caching and gap detection.\nTech stack: python_fastapi, redis\nComplexity: medium\nEstimated hours: 100",
+        "distance": 0.7028638850244862,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-004",
+          "complexity": "medium",
+          "component_id": "MKT-002",
+          "client_sector": "finance",
+          "estimated_hours": 100,
+          "main_technology": "python_fastapi"
+        }
+      },
+      {
+        "chunk_id": 31,
+        "document_id": 9,
+        "chunk_type": "budget_component",
+        "content": "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Appointment scheduling\nDescription: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations.\nTech stack: python_django, celery\nComplexity: medium\nEstimated hours: 150",
+        "distance": 0.7056400914265182,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-009",
+          "complexity": "medium",
+          "component_id": "APPT-002",
+          "client_sector": "healthcare",
+          "estimated_hours": 150,
+          "main_technology": "python_django"
+        }
+      },
+      {
+        "chunk_id": 51,
+        "document_id": 15,
+        "chunk_type": "budget_component",
+        "content": "[Project: Energy grid monitoring and demand-response platform]\n[Client sector: industrial | Year: 2024 | Main tech: java_spring]\n\nComponent: Demand-response engine\nDescription: Demand-response event engine that dispatches load-shedding signals to participating sites and verifies delivered curtailment.\nTech stack: java_spring, postgresql\nComplexity: high\nEstimated hours: 200",
+        "distance": 0.7056531267499804,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-015",
+          "complexity": "high",
+          "component_id": "DR-002",
+          "client_sector": "industrial",
+          "estimated_hours": 200,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 20,
+        "document_id": 6,
+        "chunk_type": "budget_component",
+        "content": "[Project: Multi-vendor marketplace with vendor payouts and dispute handling]\n[Client sector: ecommerce | Year: 2023 | Main tech: ruby_on_rails]\n\nComponent: Vendor onboarding and KYC\nDescription: Vendor self-service onboarding with identity verification, payout account setup and a manual review queue.\nTech stack: ruby_on_rails, postgresql\nComplexity: medium\nEstimated hours: 130",
+        "distance": 0.7059290509797277,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-006",
+          "complexity": "medium",
+          "component_id": "VENDOR-001",
+          "client_sector": "ecommerce",
+          "estimated_hours": 130,
+          "main_technology": "ruby_on_rails"
+        }
+      },
+      {
+        "chunk_id": 13,
+        "document_id": 4,
+        "chunk_type": "budget_component",
+        "content": "[Project: Robo-advisor portfolio rebalancing platform]\n[Client sector: finance | Year: 2024 | Main tech: python_fastapi]\n\nComponent: Portfolio optimization service\nDescription: Mean-variance optimization and drift-based rebalancing engine that proposes trades to bring client portfolios back to target allocations.\nTech stack: python_fastapi, postgresql\nComplexity: high\nEstimated hours: 160",
+        "distance": 0.7094380155672543,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-004",
+          "complexity": "high",
+          "component_id": "PORT-001",
+          "client_sector": "finance",
+          "estimated_hours": 160,
+          "main_technology": "python_fastapi"
+        }
+      },
+      {
+        "chunk_id": 11,
+        "document_id": 3,
+        "chunk_type": "budget_component",
+        "content": "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Settlement reconciliation\nDescription: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exception queues.\nTech stack: java_spring, postgresql\nComplexity: medium\nEstimated hours: 120",
+        "distance": 0.709674742530408,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-003",
+          "complexity": "medium",
+          "component_id": "RECON-003",
+          "client_sector": "finance",
+          "estimated_hours": 120,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 22,
+        "document_id": 6,
+        "chunk_type": "budget_component",
+        "content": "[Project: Multi-vendor marketplace with vendor payouts and dispute handling]\n[Client sector: ecommerce | Year: 2023 | Main tech: ruby_on_rails]\n\nComponent: Vendor payouts engine\nDescription: Scheduled marketplace payouts with commission calculation, holdback for disputes and reconciliation against the payment processor.\nTech stack: ruby_on_rails, postgresql\nComplexity: high\nEstimated hours: 140",
+        "distance": 0.7120840066922516,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-006",
+          "complexity": "high",
+          "component_id": "PAYOUT-003",
+          "client_sector": "ecommerce",
+          "estimated_hours": 140,
+          "main_technology": "ruby_on_rails"
+        }
+      },
+      {
+        "chunk_id": 6,
+        "document_id": 2,
+        "chunk_type": "budget_component",
+        "content": "[Project: Automated loan origination platform with credit scoring and e-signature]\n[Client sector: finance | Year: 2024 | Main tech: python_django]\n\nComponent: Loan origination workflow\nDescription: Configurable application workflow with KYC checks, document upload, underwriting queue and automatic decisioning thresholds.\nTech stack: python_django, postgresql\nComplexity: medium\nEstimated hours: 180",
+        "distance": 0.7134595153067782,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-002",
+          "complexity": "medium",
+          "component_id": "ORIG-002",
+          "client_sector": "finance",
+          "estimated_hours": 180,
+          "main_technology": "python_django"
+        }
+      },
+      {
+        "chunk_id": 39,
+        "document_id": 11,
+        "chunk_type": "budget_component",
+        "content": "[Project: Pharmacy inventory and prescription fulfillment system]\n[Client sector: healthcare | Year: 2023 | Main tech: java_spring]\n\nComponent: Dispensing and labeling\nDescription: Dispensing workflow that prints compliant labels and records controlled-substance movements.\nTech stack: java_spring\nComplexity: low\nEstimated hours: 90",
+        "distance": 0.7171919705507015,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-011",
+          "complexity": "low",
+          "component_id": "DISP-003",
+          "client_sector": "healthcare",
+          "estimated_hours": 90,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 43,
+        "document_id": 13,
+        "chunk_type": "budget_component",
+        "content": "[Project: Factory IoT telemetry and predictive maintenance system]\n[Client sector: industrial | Year: 2024 | Main tech: python_fastapi]\n\nComponent: Sensor telemetry ingestion\nDescription: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-order handling.\nTech stack: python_fastapi, mqtt, timescaledb\nComplexity: high\nEstimated hours: 170",
+        "distance": 0.7182129865543563,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-013",
+          "complexity": "high",
+          "component_id": "TELE-001",
+          "client_sector": "industrial",
+          "estimated_hours": 170,
+          "main_technology": "python_fastapi"
+        }
+      },
+      {
+        "chunk_id": 5,
+        "document_id": 2,
+        "chunk_type": "budget_component",
+        "content": "[Project: Automated loan origination platform with credit scoring and e-signature]\n[Client sector: finance | Year: 2024 | Main tech: python_django]\n\nComponent: Credit scoring engine\nDescription: Rules-and-model based credit scoring service that ingests bureau data and bank statements, returning a risk band and recommended limit with full explainability logs.\nTech stack: python_django, celery, postgresql\nComplexity: high\nEstimated hours: 200",
+        "distance": 0.7232397060894893,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-002",
+          "complexity": "high",
+          "component_id": "SCORE-001",
+          "client_sector": "finance",
+          "estimated_hours": 200,
+          "main_technology": "python_django"
+        }
+      },
+      {
+        "chunk_id": 40,
+        "document_id": 12,
+        "chunk_type": "budget_component",
+        "content": "[Project: Clinical trial data capture and anonymization platform]\n[Client sector: healthcare | Year: 2024 | Main tech: python_fastapi]\n\nComponent: Electronic data capture forms\nDescription: Configurable eCRF builder with validation rules, query management and per-site access control for trial data entry.\nTech stack: python_fastapi, postgresql\nComplexity: high\nEstimated hours: 180",
+        "distance": 0.7235710377971393,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-012",
+          "complexity": "high",
+          "component_id": "EDC-001",
+          "client_sector": "healthcare",
+          "estimated_hours": 180,
+          "main_technology": "python_fastapi"
+        }
+      },
+      {
+        "chunk_id": 45,
+        "document_id": 13,
+        "chunk_type": "budget_component",
+        "content": "[Project: Factory IoT telemetry and predictive maintenance system]\n[Client sector: industrial | Year: 2024 | Main tech: python_fastapi]\n\nComponent: SCADA dashboard integration\nDescription: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboards.\nTech stack: python_fastapi\nComplexity: medium\nEstimated hours: 130",
+        "distance": 0.729675838054043,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-013",
+          "complexity": "medium",
+          "component_id": "SCADA-003",
+          "client_sector": "industrial",
+          "estimated_hours": 130,
+          "main_technology": "python_fastapi"
+        }
+      },
+      {
+        "chunk_id": 36,
+        "document_id": 10,
+        "chunk_type": "budget_component",
+        "content": "[Project: Remote patient monitoring with wearable data ingestion and alerts]\n[Client sector: healthcare | Year: 2024 | Main tech: node]\n\nComponent: Care team dashboard\nDescription: Dashboard for clinicians to triage alerts, view patient trends and acknowledge interventions.\nTech stack: react, node\nComplexity: medium\nEstimated hours: 150",
+        "distance": 0.7304510051575581,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-010",
+          "complexity": "medium",
+          "component_id": "CARE-003",
+          "client_sector": "healthcare",
+          "estimated_hours": 150,
+          "main_technology": "node"
+        }
+      },
+      {
+        "chunk_id": 10,
+        "document_id": 3,
+        "chunk_type": "budget_component",
+        "content": "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Real-time fraud detection\nDescription: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served with sub-50ms latency.\nTech stack: java_spring, kafka, redis\nComplexity: high\nEstimated hours: 200",
+        "distance": 0.7345491886747217,
+        "metadata": {
+          "year": 2023,
+          "budget_id": "BUD-2024-003",
+          "complexity": "high",
+          "component_id": "FRAUD-002",
+          "client_sector": "finance",
+          "estimated_hours": 200,
+          "main_technology": "java_spring"
+        }
+      },
+      {
+        "chunk_id": 7,
+        "document_id": 2,
+        "chunk_type": "budget_component",
+        "content": "[Project: Automated loan origination platform with credit scoring and e-signature]\n[Client sector: finance | Year: 2024 | Main tech: python_django]\n\nComponent: E-signature integration\nDescription: Integration with a qualified e-signature provider for legally binding loan contracts, including webhook handling and signed-document archival.\nTech stack: python_django\nComplexity: low\nEstimated hours: 80",
+        "distance": 0.7364389029745537,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-002",
+          "complexity": "low",
+          "component_id": "SIGN-003",
+          "client_sector": "finance",
+          "estimated_hours": 80,
+          "main_technology": "python_django"
+        }
+      },
+      {
+        "chunk_id": 8,
+        "document_id": 2,
+        "chunk_type": "budget_component",
+        "content": "[Project: Automated loan origination platform with credit scoring and e-signature]\n[Client sector: finance | Year: 2024 | Main tech: python_django]\n\nComponent: Regulatory reporting export\nDescription: Scheduled export of portfolio metrics and delinquency reports in regulator-mandated formats.\nTech stack: python_django, pandas\nComplexity: low\nEstimated hours: 60",
+        "distance": 0.7395600225228318,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-002",
+          "complexity": "low",
+          "component_id": "REPORT-004",
+          "client_sector": "finance",
+          "estimated_hours": 60,
+          "main_technology": "python_django"
+        }
+      },
+      {
+        "chunk_id": 33,
+        "document_id": 9,
+        "chunk_type": "budget_component",
+        "content": "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Consent and audit module\nDescription: GDPR-aligned consent capture and immutable access audit trail for protected health information.\nTech stack: python_django, postgresql\nComplexity: low\nEstimated hours: 60",
+        "distance": 0.7403200359060154,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-009",
+          "complexity": "low",
+          "component_id": "CONSENT-004",
+          "client_sector": "healthcare",
+          "estimated_hours": 60,
+          "main_technology": "python_django"
+        }
+      },
+      {
+        "chunk_id": 2,
+        "document_id": 1,
+        "chunk_type": "budget_component",
+        "content": "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: PSD2 open banking connectors\nDescription: Account information and payment initiation endpoints compliant with PSD2/Berlin Group, including strong customer authentication (SCA) and consent management.\nTech stack: ruby_on_rails, postgresql\nComplexity: high\nEstimated hours: 160",
+        "distance": 0.7421458120533966,
+        "metadata": {
+          "year": 2024,
+          "budget_id": "BUD-2024-001",
+          "complexity": "high",
+          "component_id": "PSD2-002",
+          "client_sector": "finance",
+          "estimated_hours": 160,
+          "main_technology": "ruby_on_rails"
+        }
+      }
+    ]
+  },
+  "others": {
+    "01_clear.txt": {
+      "query": "Reunión de descubrimiento — Proyecto \"App de banca móvil\"\nCliente: Marta Ledesma (CTO, NeoPagos)\nConsultor: equipo de estimación\nFecha: reunión inicial\n\n[00:00:12] Consultor: Gracias por el tiempo, Marta. Cuéntanos qué tenéis en mente y para cuándo.\n\n[00:00:25] Marta: Sí, vamos al grano que tengo otra a y media. Somos una fintech, NeoPagos. Lo que\nqueremos construir es el backend de una aplicación de banca móvil. El foco para esta primera fase\nes la autenticación y el cumplimiento normativo, que es lo que nos está bloqueando con el regulador.\n\n[00:01:03] Consultor: Perfecto. Cuando dices autenticación, ¿a qué nivel?\n\n[00:01:10] Marta: Necesitamos OAuth 2.0 hecho bien. Authorization code flow y refresh tokens, con\nsesiones gestionadas por JWT. Somos multi-tenant, así que el aislamiento de tokens por cliente es\ncrítico, y queremos rate limiting por cliente desde el día uno. No es negociable.\n\n[00:01:48] Consultor: Entendido. ¿Y la parte de cumplimiento?\n\n[00:01:55] Marta: PSD2. Open banking. Necesitamos los endpoints de información de cuenta y de\niniciación de pagos conformes con PSD2 y con el estándar del Berlin Group. Eso incluye SCA,\nautenticación reforzada de cliente, y un módulo de gestión de consentimientos. Sin esto no salimos.\n\n[00:02:40] Consultor: ¿Qué tecnología tenéis en casa? Para no ir contracorriente.\n\n[00:02:47] Marta: El equipo es de Ruby on Rails, base de datos PostgreSQL, y Redis para cachés y\ncolas. Preferimos seguir con eso. Más adelante habrá un libro mayor de transacciones con escritura\nidempotente y conciliación diaria, pero eso es fase dos; ahora céntrate en autenticación y PSD2.\n\n[00:03:30] Consultor: Clarísimo. Sector financiero, Rails sobre Postgres y Redis, OAuth 2.0 con JWT\ny PSD2 con SCA y consentimientos como alcance de la fase uno.\n\n[00:03:42] Marta: Exacto. Si me pasáis una estimación con fases y coste de aquí a una semana,\npodemos arrancar a final de mes. Cualquier duda me escribís. Me tengo que ir, gracias.\n",
+      "k": 5,
+      "search_time_ms": 807,
+      "results": [
+        {
+          "chunk_id": 2,
+          "document_id": 1,
+          "chunk_type": "budget_component",
+          "content": "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: PSD2 open banking connectors\nDescription: Account information and payment initiation endpoints compliant with PSD2/Berlin Group, including strong customer authentication (SCA) and consent management.\nTech stack: ruby_on_rails, postgresql\nComplexity: high\nEstimated hours: 160",
+          "distance": 0.41492218287439464,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-001",
+            "complexity": "high",
+            "component_id": "PSD2-002",
+            "client_sector": "finance",
+            "estimated_hours": 160,
+            "main_technology": "ruby_on_rails"
+          }
+        },
+        {
+          "chunk_id": 1,
+          "document_id": 1,
+          "chunk_type": "budget_component",
+          "content": "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: OAuth 2.0 authentication backend\nDescription: Implementation of OAuth 2.0 flows (authorization code, refresh token) with JWT-based session management, multi-tenant token isolation, and rate limiting per client.\nTech stack: ruby_on_rails, postgresql, redis\nComplexity: high\nEstimated hours: 120",
+          "distance": 0.4274843987576725,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-001",
+            "complexity": "high",
+            "component_id": "AUTH-001",
+            "client_sector": "finance",
+            "estimated_hours": 120,
+            "main_technology": "ruby_on_rails"
+          }
+        },
+        {
+          "chunk_id": 3,
+          "document_id": 1,
+          "chunk_type": "budget_component",
+          "content": "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: Transaction ledger service\nDescription: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of every balance change.\nTech stack: ruby_on_rails, postgresql, sidekiq\nComplexity: medium\nEstimated hours: 140",
+          "distance": 0.44252639365247937,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-001",
+            "complexity": "medium",
+            "component_id": "TXN-003",
+            "client_sector": "finance",
+            "estimated_hours": 140,
+            "main_technology": "ruby_on_rails"
+          }
+        },
+        {
+          "chunk_id": 4,
+          "document_id": 1,
+          "chunk_type": "budget_component",
+          "content": "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: Push and email notifications\nDescription: Event-driven notifications for transaction alerts and security events delivered via APNs/FCM and transactional email.\nTech stack: ruby_on_rails, redis\nComplexity: low\nEstimated hours: 60",
+          "distance": 0.4684108666214001,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-001",
+            "complexity": "low",
+            "component_id": "NOTIF-004",
+            "client_sector": "finance",
+            "estimated_hours": 60,
+            "main_technology": "ruby_on_rails"
+          }
+        },
+        {
+          "chunk_id": 9,
+          "document_id": 3,
+          "chunk_type": "budget_component",
+          "content": "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Payment gateway core\nDescription: High-throughput payment authorization and capture service with idempotency keys, retry semantics and pluggable acquirer adapters.\nTech stack: java_spring, kafka, postgresql\nComplexity: high\nEstimated hours: 220",
+          "distance": 0.4842774005086079,
+          "metadata": {
+            "year": 2023,
+            "budget_id": "BUD-2024-003",
+            "complexity": "high",
+            "component_id": "GATE-001",
+            "client_sector": "finance",
+            "estimated_hours": 220,
+            "main_technology": "java_spring"
+          }
+        }
+      ]
+    },
+    "03_hard.txt": {
+      "query": "Reunión de alcance — proyecto sin cerrar\nCliente: Nuria Belmonte (responsable de operaciones, clínica privada Vida+)\nConsultor: equipo de estimación\nFecha: segunda reunión, el alcance sigue abierto\n\n[00:00:10] Consultor: Hola Nuria. La última vez quedamos en que ibais a concretar el alcance. ¿Cómo\nlo veis?\n\n[00:00:21] Nuria: Sí, a ver, lo hemos hablado en comité y... bueno, hay de todo. Te cuento y me dices.\nLa idea inicial era una plataforma para que los pacientes pidan cita online, eso era lo prioritario.\nUna agenda, que vean los huecos del médico, reserven, reciban un recordatorio. Eso lo teníamos claro.\n\n[00:01:05] Consultor: Vale, agenda y citas. ¿Y la integración con vuestro sistema clínico?\n\n[00:01:12] Nuria: Ahí está el tema. Porque claro, si hacemos las citas, alguien dijo que ya\npuestos integremos con el historial clínico, lo del estándar ese, ¿HL7? FHIR, eso. Y suena bien,\npero me da un poco de vértigo, porque eso ya es harina de otro costal y no sé si para la primera fase.\n\n[00:02:00] Nuria: Y luego está lo de la videoconsulta. El director médico está empeñado en la\ntelemedicina, que si videollamada con el paciente, sala de espera virtual, notas durante la consulta.\nYo le digo que vayamos paso a paso, pero él lo quiere todo ya. La verdad es que no lo tengo decidido.\n\n[00:02:55] Consultor: Entiendo. Entonces, para acotar: ¿arrancamos con la agenda de citas y dejamos\nFHIR y videoconsulta para después?\n\n[00:03:08] Nuria: Pues... mira, ahora que lo dices en voz alta, igual la agenda sola se queda corta.\nPorque si un paciente pide cita pero luego no podemos ver su historial, ¿de qué nos sirve? A lo mejor\nlo de FHIR sí que es lo primero. O no. Es que depende de a quién preguntes en la clínica.\n\n[00:04:00] Nuria: Y la videoconsulta... no sé, igual eso es lo que de verdad nos diferencia de la\ncompetencia y deberíamos empezar por ahí. Aunque también es lo más caro, me imagino. Uf. ¿Tú qué\nharías?\n\n[00:04:30] Consultor: Podemos plantear escenarios. ¿Hay fecha o presupuesto que nos marque?\n\n[00:04:38] Nuria: Fecha cerrada no. Presupuesto... depende de lo que entre. Mira, lo dejamos así: yo\nlo vuelvo a llevar al comité, porque sinceramente hoy no te puedo decir qué entra y qué no. Te escribo\ncuando lo tengamos. Lo siento, sé que esto no os lo pone fácil.\n\n[00:05:05] Consultor: Sin problema, Nuria. Quedamos a la espera de que cerréis prioridades. Gracias.\n",
+      "k": 5,
+      "search_time_ms": 358,
+      "results": [
+        {
+          "chunk_id": 32,
+          "document_id": 9,
+          "chunk_type": "budget_component",
+          "content": "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Telemedicine video sessions\nDescription: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nTech stack: python_django, webrtc\nComplexity: high\nEstimated hours: 160",
+          "distance": 0.5174906050433196,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-009",
+            "complexity": "high",
+            "component_id": "VIDEO-003",
+            "client_sector": "healthcare",
+            "estimated_hours": 160,
+            "main_technology": "python_django"
+          }
+        },
+        {
+          "chunk_id": 31,
+          "document_id": 9,
+          "chunk_type": "budget_component",
+          "content": "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Appointment scheduling\nDescription: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations.\nTech stack: python_django, celery\nComplexity: medium\nEstimated hours: 150",
+          "distance": 0.5456999953627677,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-009",
+            "complexity": "medium",
+            "component_id": "APPT-002",
+            "client_sector": "healthcare",
+            "estimated_hours": 150,
+            "main_technology": "python_django"
+          }
+        },
+        {
+          "chunk_id": 30,
+          "document_id": 9,
+          "chunk_type": "budget_component",
+          "content": "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: FHIR integration layer\nDescription: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminology mapping and audit logging.\nTech stack: python_django, postgresql\nComplexity: high\nEstimated hours: 190",
+          "distance": 0.5832513780591804,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-009",
+            "complexity": "high",
+            "component_id": "FHIR-001",
+            "client_sector": "healthcare",
+            "estimated_hours": 190,
+            "main_technology": "python_django"
+          }
+        },
+        {
+          "chunk_id": 33,
+          "document_id": 9,
+          "chunk_type": "budget_component",
+          "content": "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Consent and audit module\nDescription: GDPR-aligned consent capture and immutable access audit trail for protected health information.\nTech stack: python_django, postgresql\nComplexity: low\nEstimated hours: 60",
+          "distance": 0.5944059163409954,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-009",
+            "complexity": "low",
+            "component_id": "CONSENT-004",
+            "client_sector": "healthcare",
+            "estimated_hours": 60,
+            "main_technology": "python_django"
+          }
+        },
+        {
+          "chunk_id": 36,
+          "document_id": 10,
+          "chunk_type": "budget_component",
+          "content": "[Project: Remote patient monitoring with wearable data ingestion and alerts]\n[Client sector: healthcare | Year: 2024 | Main tech: node]\n\nComponent: Care team dashboard\nDescription: Dashboard for clinicians to triage alerts, view patient trends and acknowledge interventions.\nTech stack: react, node\nComplexity: medium\nEstimated hours: 150",
+          "distance": 0.6158200968091426,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-010",
+            "complexity": "medium",
+            "component_id": "CARE-003",
+            "client_sector": "healthcare",
+            "estimated_hours": 150,
+            "main_technology": "node"
+          }
+        }
+      ]
+    }
+  },
+  "manual_query": {
+    "query": "online store for a gourmet food shop with product catalog, cart and card payments, order confirmation emails, sales and stock dashboard, and a loyalty points program",
+    "response": {
+      "query": "online store for a gourmet food shop with product catalog, cart and card payments, order confirmation emails, sales and stock dashboard, and a loyalty points program",
+      "k": 5,
+      "search_time_ms": 410,
+      "results": [
+        {
+          "chunk_id": 17,
+          "document_id": 5,
+          "chunk_type": "budget_component",
+          "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Cart and checkout service\nDescription: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider.\nTech stack: node, redis, postgresql\nComplexity: high\nEstimated hours: 140",
+          "distance": 0.44995743629436846,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-005",
+            "complexity": "high",
+            "component_id": "CART-002",
+            "client_sector": "ecommerce",
+            "estimated_hours": 140,
+            "main_technology": "node"
+          }
+        },
+        {
+          "chunk_id": 16,
+          "document_id": 5,
+          "chunk_type": "budget_component",
+          "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Product catalog API\nDescription: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch.\nTech stack: node, graphql, elasticsearch\nComplexity: medium\nEstimated hours: 150",
+          "distance": 0.4763792492782445,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-005",
+            "complexity": "medium",
+            "component_id": "CATALOG-001",
+            "client_sector": "ecommerce",
+            "estimated_hours": 150,
+            "main_technology": "node"
+          }
+        },
+        {
+          "chunk_id": 26,
+          "document_id": 7,
+          "chunk_type": "budget_component",
+          "content": "[Project: Grocery delivery app with slot booking and route optimization]\n[Client sector: ecommerce | Year: 2024 | Main tech: go]\n\nComponent: Real-time inventory sync\nDescription: Near-real-time inventory synchronization from store systems with out-of-stock substitution suggestions.\nTech stack: go, kafka\nComplexity: medium\nEstimated hours: 120",
+          "distance": 0.5088410571326274,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-007",
+            "complexity": "medium",
+            "component_id": "INV-003",
+            "client_sector": "ecommerce",
+            "estimated_hours": 120,
+            "main_technology": "go"
+          }
+        },
+        {
+          "chunk_id": 18,
+          "document_id": 5,
+          "chunk_type": "budget_component",
+          "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Personalized recommendations\nDescription: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages.\nTech stack: node, redis\nComplexity: medium\nEstimated hours: 110",
+          "distance": 0.5272799299741306,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-005",
+            "complexity": "medium",
+            "component_id": "RECO-003",
+            "client_sector": "ecommerce",
+            "estimated_hours": 110,
+            "main_technology": "node"
+          }
+        },
+        {
+          "chunk_id": 19,
+          "document_id": 5,
+          "chunk_type": "budget_component",
+          "content": "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Storefront PWA\nDescription: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.\nTech stack: next_js, react\nComplexity: low\nEstimated hours: 60",
+          "distance": 0.5294755142989837,
+          "metadata": {
+            "year": 2024,
+            "budget_id": "BUD-2024-005",
+            "complexity": "low",
+            "component_id": "STORE-004",
+            "client_sector": "ecommerce",
+            "estimated_hours": 60,
+            "main_technology": "node"
+          }
+        }
+      ]
+    }
+  }
+}
