@@ -1,0 +1,50 @@
+{
+  "description": "Five project descriptions a client could send to be estimated, with the historical budgets that are a useful reference for each one. A chunk counts as relevant when its budget_id is in relevant_budgets.",
+  "queries": [
+    {
+      "id": "Q1",
+      "query": "We need a mobile app for our bank customers to check balances and send transfers, with secure login and connections to other banks through open banking APIs.",
+      "relevant_budgets": ["BUD-2024-001", "BUD-2024-003"],
+      "why": {
+        "BUD-2024-001": "Mobile banking API with OAuth 2.0 login and PSD2 open banking connectors: almost the same project.",
+        "BUD-2024-003": "Real-time payments gateway: the transfers part (payment core, fraud checks, reconciliation)."
+      }
+    },
+    {
+      "id": "Q2",
+      "query": "Online shop for a clothing brand: product catalog, shopping cart, checkout with card payments and order confirmation emails.",
+      "relevant_budgets": ["BUD-2024-005", "BUD-2024-017"],
+      "why": {
+        "BUD-2024-005": "Headless e-commerce storefront: catalog API, cart and checkout service, storefront.",
+        "BUD-2024-017": "E-commerce MVP with product list, cart, checkout and order email: the same features in a small scope."
+      }
+    },
+    {
+      "id": "Q3",
+      "query": "A hospital wants patients to book appointments online and have video consultations with doctors, integrated with the existing electronic health records through FHIR.",
+      "relevant_budgets": ["BUD-2024-009", "BUD-2024-010"],
+      "why": {
+        "BUD-2024-009": "Appointment scheduling, telemedicine video sessions and a FHIR integration layer: the same project.",
+        "BUD-2024-010": "Remote patient monitoring with a care team dashboard: remote care for the same kind of client, useful for the clinical integration side."
+      }
+    },
+    {
+      "id": "Q4",
+      "query": "Sensors on our production lines send machine data every second. We want live dashboards and to predict failures before the machines break down.",
+      "relevant_budgets": ["BUD-2024-013", "BUD-2024-015"],
+      "why": {
+        "BUD-2024-013": "Factory IoT telemetry with predictive maintenance and SCADA dashboards: the same project.",
+        "BUD-2024-015": "Energy grid monitoring: a high-frequency sensor data pipeline plus forecasting, the same technical problem in another industry."
+      }
+    },
+    {
+      "id": "Q5",
+      "query": "Marketplace where independent sellers list their products, customers can buy from several sellers in one order, and the platform pays each seller and handles refunds.",
+      "relevant_budgets": ["BUD-2024-006", "BUD-2024-005"],
+      "why": {
+        "BUD-2024-006": "Multi-vendor marketplace with split orders, vendor payouts and refunds: the same project.",
+        "BUD-2024-005": "E-commerce storefront: the catalog, cart and checkout that the buyer side also needs."
+      }
+    }
+  ]
+}

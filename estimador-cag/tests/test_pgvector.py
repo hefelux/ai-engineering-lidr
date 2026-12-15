@@ -193,3 +193,89 @@ def test_search_devuelve_los_k_mas_cercanos_ordenados(db, monkeypatch):
 def test_search_422_si_k_no_es_valido(db):
     response = TestClient(app).post("/search", json={"query": "api", "k": 0})
     assert response.status_code == 422
+
+
+# --- Session 10: full-text column, hybrid search and reranking ---
+
+
+def ingest_first_budgets(monkeypatch, how_many=3):
+    use_fake_embedder(monkeypatch)
+    client = TestClient(app)
+    for budget in BUDGETS[:how_many]:
+        client.post("/embeddings/ingest", json=ingest_body(budget))
+    return client
+
+
+def test_content_tsv_is_generated_by_postgres(db, monkeypatch):
+    ingest_first_budgets(monkeypatch, how_many=1)
+
+    async def tsv_of_first_chunk():
+        async with db() as session:
+            return await session.scalar(select(Chunk.content_tsv).order_by(Chunk.id).limit(1))
+
+    tsv = asyncio.run(tsv_of_first_chunk())
+    # 'english' stems the words: "authentication" is stored as "authent"
+    assert "'authent'" in tsv
+
+
+def test_hybrid_search_brings_up_the_exact_keyword(db, monkeypatch):
+    client = ingest_first_budgets(monkeypatch)
+
+    response = client.post("/search", json={"query": "PSD2", "k": 4, "mode": "hybrid"})
+
+    assert response.status_code == 200
+    results = response.json()["results"]
+    # only the 4 chunks of BUD-2024-001 say "PSD2" (in the project header).
+    # They are in both rankings, so RRF puts them above the vector-only chunks
+    assert [r["metadata"]["budget_id"] for r in results] == ["BUD-2024-001"] * 4
+
+
+def test_vector_is_still_the_default_mode(db, monkeypatch):
+    client = ingest_first_budgets(monkeypatch)
+
+    default = client.post("/search", json={"query": "PSD2", "k": 3}).json()
+    vector = client.post("/search", json={"query": "PSD2", "k": 3, "mode": "vector"}).json()
+
+    assert [r["chunk_id"] for r in default["results"]] == [r["chunk_id"] for r in vector["results"]]
+
+
+def test_search_422_if_mode_is_unknown(db):
+    response = TestClient(app).post("/search", json={"query": "api", "mode": "magic"})
+    assert response.status_code == 422
+
+
+class FakeReranker:
+    """Scores a chunk by how many times it says "ledger"; records what it got."""
+
+    def __init__(self):
+        self.candidates_seen = 0
+
+    def rerank(self, query, candidates, top_n):
+        self.candidates_seen = len(candidates)
+        ordered = sorted(candidates, key=lambda row: row.content.count("ledger"), reverse=True)
+        return ordered[:top_n]
+
+
+def test_rerank_gets_the_wide_recall_and_returns_k(db, monkeypatch):
+    client = ingest_first_budgets(monkeypatch)
+    fake = FakeReranker()
+    monkeypatch.setattr(search_module, "reranker", fake)
+
+    response = client.post("/search", json={"query": "anything", "k": 2, "rerank": True})
+
+    assert response.status_code == 200
+    results = response.json()["results"]
+    assert len(results) == 2
+    # 3 budgets ingested = 12 chunks, all of them fit in the top-50 recall
+    assert fake.candidates_seen == 12
+    assert "ledger" in results[0]["content"]
+
+
+def test_rerank_off_does_not_call_the_reranker(db, monkeypatch):
+    client = ingest_first_budgets(monkeypatch)
+    fake = FakeReranker()
+    monkeypatch.setattr(search_module, "reranker", fake)
+
+    client.post("/search", json={"query": "anything", "k": 2, "mode": "hybrid"})
+
+    assert fake.candidates_seen == 0

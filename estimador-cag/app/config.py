@@ -23,6 +23,14 @@ class Settings(BaseSettings):
     # Turnos (pregunta + respuesta) que se guardan por sesion
     max_turns: int = 6
 
+    # Retrieval (session 10)
+    # Cross-encoder model for reranking
+    reranker_model: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+    # Wide recall: candidates per branch and candidates sent to the reranker
+    recall_k: int = 50
+    # RRF smoothing constant (60 is the value from the original RRF paper)
+    rrf_k: int = 60
+
     # Entorno y nivel de logs
     app_env: str = "development"
     log_level: str = "DEBUG"

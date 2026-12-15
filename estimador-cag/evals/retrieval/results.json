@@ -1,0 +1,442 @@
+{
+  "summary": [
+    {
+      "configuration": "A",
+      "label": "Vector",
+      "precision_at_5": 0.8400000000000001,
+      "precision_by_query": [
+        1.0,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "median_latency_ms": 408.6444790009409,
+      "max_latency_ms": 1558.9290829375386
+    },
+    {
+      "configuration": "B",
+      "label": "Hybrid (RRF)",
+      "precision_at_5": 0.88,
+      "precision_by_query": [
+        0.8,
+        1.0,
+        1.0,
+        0.8,
+        0.8
+      ],
+      "median_latency_ms": 415.86543759331107,
+      "max_latency_ms": 807.1061670780182
+    },
+    {
+      "configuration": "C",
+      "label": "Vector + rerank",
+      "precision_at_5": 0.84,
+      "precision_by_query": [
+        0.8,
+        1.0,
+        1.0,
+        0.8,
+        0.6
+      ],
+      "median_latency_ms": 1048.277957830578,
+      "max_latency_ms": 1626.0580411180854
+    },
+    {
+      "configuration": "D",
+      "label": "Hybrid + rerank",
+      "precision_at_5": 0.84,
+      "precision_by_query": [
+        0.8,
+        1.0,
+        1.0,
+        0.8,
+        0.6
+      ],
+      "median_latency_ms": 1035.341020906344,
+      "max_latency_ms": 1435.6998750008643
+    }
+  ],
+  "details": [
+    {
+      "configuration": "A",
+      "query_id": "Q1",
+      "precision_at_5": 1.0,
+      "top_5_budgets": [
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-003"
+      ],
+      "top_5_components": [
+        "PSD2-002",
+        "NOTIF-004",
+        "TXN-003",
+        "AUTH-001",
+        "DASH-004"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query_id": "Q2",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-005",
+        "BUD-2024-017",
+        "BUD-2024-017",
+        "BUD-2024-005",
+        "BUD-2024-008"
+      ],
+      "top_5_components": [
+        "CART-002",
+        "MVP-005",
+        "MVP-004",
+        "CATALOG-001",
+        "RET-001"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query_id": "Q3",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-012"
+      ],
+      "top_5_components": [
+        "VIDEO-003",
+        "FHIR-001",
+        "APPT-002",
+        "CONSENT-004",
+        "EDC-001"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query_id": "Q4",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-015",
+        "BUD-2024-014"
+      ],
+      "top_5_components": [
+        "SCADA-003",
+        "PRED-002",
+        "TELE-001",
+        "METER-001",
+        "KPI-004"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query_id": "Q5",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-008"
+      ],
+      "top_5_components": [
+        "ORDER-002",
+        "DISP-004",
+        "PAYOUT-003",
+        "VENDOR-001",
+        "RESALE-003"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query_id": "Q1",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-016"
+      ],
+      "top_5_components": [
+        "PSD2-002",
+        "NOTIF-004",
+        "TXN-003",
+        "AUTH-001",
+        "MONO-001"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query_id": "Q2",
+      "precision_at_5": 1.0,
+      "top_5_budgets": [
+        "BUD-2024-005",
+        "BUD-2024-005",
+        "BUD-2024-017",
+        "BUD-2024-017",
+        "BUD-2024-005"
+      ],
+      "top_5_components": [
+        "CART-002",
+        "CATALOG-001",
+        "MVP-005",
+        "MVP-004",
+        "RECO-003"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query_id": "Q3",
+      "precision_at_5": 1.0,
+      "top_5_budgets": [
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-010"
+      ],
+      "top_5_components": [
+        "VIDEO-003",
+        "FHIR-001",
+        "APPT-002",
+        "CONSENT-004",
+        "CARE-003"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query_id": "Q4",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-010",
+        "BUD-2024-015"
+      ],
+      "top_5_components": [
+        "SCADA-003",
+        "PRED-002",
+        "TELE-001",
+        "CARE-003",
+        "METER-001"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query_id": "Q5",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-017"
+      ],
+      "top_5_components": [
+        "ORDER-002",
+        "DISP-004",
+        "PAYOUT-003",
+        "VENDOR-001",
+        "MVP-002"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query_id": "Q1",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-016"
+      ],
+      "top_5_components": [
+        "PSD2-002",
+        "TXN-003",
+        "NOTIF-004",
+        "AUTH-001",
+        "MONO-001"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query_id": "Q2",
+      "precision_at_5": 1.0,
+      "top_5_budgets": [
+        "BUD-2024-005",
+        "BUD-2024-017",
+        "BUD-2024-005",
+        "BUD-2024-017",
+        "BUD-2024-005"
+      ],
+      "top_5_components": [
+        "CART-002",
+        "MVP-004",
+        "CATALOG-001",
+        "MVP-005",
+        "RECO-003"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query_id": "Q3",
+      "precision_at_5": 1.0,
+      "top_5_budgets": [
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-010"
+      ],
+      "top_5_components": [
+        "VIDEO-003",
+        "FHIR-001",
+        "APPT-002",
+        "CONSENT-004",
+        "CARE-003"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query_id": "Q4",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-015",
+        "BUD-2024-014"
+      ],
+      "top_5_components": [
+        "PRED-002",
+        "TELE-001",
+        "SCADA-003",
+        "METER-001",
+        "KPI-004"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query_id": "Q5",
+      "precision_at_5": 0.6,
+      "top_5_budgets": [
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-017",
+        "BUD-2024-006",
+        "BUD-2024-008"
+      ],
+      "top_5_components": [
+        "DISP-004",
+        "ORDER-002",
+        "MVP-002",
+        "VENDOR-001",
+        "RESALE-003"
+      ]
+    },
+    {
+      "configuration": "D",
+      "query_id": "Q1",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-001",
+        "BUD-2024-016"
+      ],
+      "top_5_components": [
+        "PSD2-002",
+        "TXN-003",
+        "NOTIF-004",
+        "AUTH-001",
+        "MONO-001"
+      ]
+    },
+    {
+      "configuration": "D",
+      "query_id": "Q2",
+      "precision_at_5": 1.0,
+      "top_5_budgets": [
+        "BUD-2024-005",
+        "BUD-2024-017",
+        "BUD-2024-005",
+        "BUD-2024-017",
+        "BUD-2024-005"
+      ],
+      "top_5_components": [
+        "CART-002",
+        "MVP-004",
+        "CATALOG-001",
+        "MVP-005",
+        "RECO-003"
+      ]
+    },
+    {
+      "configuration": "D",
+      "query_id": "Q3",
+      "precision_at_5": 1.0,
+      "top_5_budgets": [
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-009",
+        "BUD-2024-010"
+      ],
+      "top_5_components": [
+        "VIDEO-003",
+        "FHIR-001",
+        "APPT-002",
+        "CONSENT-004",
+        "CARE-003"
+      ]
+    },
+    {
+      "configuration": "D",
+      "query_id": "Q4",
+      "precision_at_5": 0.8,
+      "top_5_budgets": [
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-013",
+        "BUD-2024-015",
+        "BUD-2024-014"
+      ],
+      "top_5_components": [
+        "PRED-002",
+        "TELE-001",
+        "SCADA-003",
+        "METER-001",
+        "KPI-004"
+      ]
+    },
+    {
+      "configuration": "D",
+      "query_id": "Q5",
+      "precision_at_5": 0.6,
+      "top_5_budgets": [
+        "BUD-2024-006",
+        "BUD-2024-006",
+        "BUD-2024-017",
+        "BUD-2024-006",
+        "BUD-2024-008"
+      ],
+      "top_5_components": [
+        "DISP-004",
+        "ORDER-002",
+        "MVP-002",
+        "VENDOR-001",
+        "RESALE-003"
+      ]
+    }
+  ]
+}

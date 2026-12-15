@@ -153,6 +153,21 @@ docker compose run --rm ai_service python query_examples.py
 
 **Por qué no hay índice vectorial todavía.** Con 60 fragmentos, Postgres los compara todos (sequential scan) en alrededor de 1 ms medido con `EXPLAIN ANALYZE`, y el resultado es exacto. Casi todo el `search_time_ms` (unos 400 ms) es la llamada a OpenAI para vectorizar la consulta. Un índice HNSW o IVFFlat da resultados aproximados y tiene parámetros que ajustar, y a esta escala no mejora nada. Además, este es el punto de partida para medir en directo qué cambia con el índice.
 
+## Búsqueda híbrida y reranking (sesión 10)
+
+```
+docker compose run --rm ai_service alembic upgrade head
+docker compose exec ai_service python -m app.generation.rag.retrieval.verify_reranker
+uv run python scripts/evaluate_retrieval.py --api http://localhost:8000
+```
+
+- La migración `0002_chunks_fulltext.py` agrega a `chunks` la columna `content_tsv`, que Postgres genera sola a partir de `content` con la configuración `'english'` (el corpus del programa está en inglés), y un índice GIN.
+- `POST /search` recibe además `mode` (`vector` o `hybrid`, por defecto `vector`) y `rerank` (`true` o `false`, por defecto `false`).
+- `hybrid` corre la búsqueda vectorial y la búsqueda por palabras (50 resultados cada una) y las junta con Reciprocal Rank Fusion. La constante de RRF es `RRF_K` en el .env (60 por defecto).
+- Con `rerank`, se traen 50 candidatos (`RECALL_K`) y el cross-encoder `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` deja los k mejores. El modelo se carga en la primera búsqueda con reranking.
+- El wrapper del cross-encoder (`app/generation/rag/retrieval/reranker.py` y `verify_reranker.py`) viene del repositorio del programa. Aquí solo cambia de dónde lee el nombre del modelo.
+- `scripts/evaluate_retrieval.py` corre las configuraciones A (vectorial), B (híbrida), C (vectorial con reranking) y D (híbrida con reranking) contra el golden set de `evals/retrieval/golden_set.json`. Los datos quedan en `evals/retrieval/results.json` y la tabla con las conclusiones está en `evals/retrieval/REPORT.md`.
+
 ## Formulario con Streamlit
 
 Con la API corriendo, en otra terminal:
@@ -219,7 +234,7 @@ En tests/test_sessions.py están los de la sesión 5, con httpx.AsyncClient y un
 
 En tests/test_stress_metrics.py están las métricas de carga (una que pasa, una que falla y una justo en el límite) y en tests/test_stress_runner.py el runner corriendo en el mismo proceso con un LLM falso.
 
-En tests/test_pgvector.py están los de la sesión 8, con un embedder falso y una base aparte (`estimator_test`) en el Postgres de docker-compose, así que antes hay que correr `docker compose up -d postgres` (si Postgres no está, se saltan): el ingest guarda el documento y sus chunks con una sola llamada al embedder, el duplicado da 409, si el embedder falla no queda ningún documento, y /search devuelve los k más cercanos ordenados por distancia.
+En tests/test_pgvector.py están los de la sesión 8, con un embedder falso y una base aparte (`estimator_test`) en el Postgres de docker-compose, así que antes hay que correr `docker compose up -d postgres` (si Postgres no está, se saltan): el ingest guarda el documento y sus chunks con una sola llamada al embedder, el duplicado da 409, si el embedder falla no queda ningún documento, y /search devuelve los k más cercanos ordenados por distancia. Los de la sesión 10 están en el mismo archivo: la columna `content_tsv` la llena Postgres, la búsqueda híbrida sube los fragmentos que tienen la palabra exacta, `vector` sigue siendo el modo por defecto y el reranking recibe los 50 candidatos y devuelve k (con un reranker falso). En tests/test_hybrid.py está la fusión RRF y en tests/test_reranker.py el wrapper del cross-encoder, sin cargar el modelo. tests/test_retrieval_report.py revisa que las tablas de evals/retrieval/REPORT.md coincidan con results.json.
 
 Hay un workflow en .github/workflows/ci.yml para correrlos en GitHub Actions.
 
@@ -241,7 +256,9 @@ Hay un workflow en .github/workflows/ci.yml para correrlos en GitHub Actions.
 - evals/stress/: las pruebas de carga de la sesión 6 (escenarios, PDF, métricas, runner, resultados y reporte)
 - app/embedding_pipeline/: el pipeline de embeddings (schemas, chunker, embedder, models con las tablas, router con /embeddings/ingest, search con /search y SANITY_CHECK.md)
 - app/db.py: la conexión a Postgres y la sesión por petición
-- alembic/: migraciones (versions/0001_initial_schema.py crea la extensión vector y las tablas)
+- alembic/: migraciones (versions/0001_initial_schema.py crea la extensión vector y las tablas, versions/0002_chunks_fulltext.py agrega la columna de texto completo)
+- app/generation/rag/retrieval/: búsqueda vectorial, por palabras e híbrida con RRF (hybrid.py) y el wrapper del cross-encoder (reranker.py y verify_reranker.py)
+- evals/retrieval/ y scripts/evaluate_retrieval.py: el golden set, el script que mide las cuatro configuraciones, los resultados y el reporte
 - query_examples.py y output_examples.txt: las cinco consultas de ejemplo y su salida
 - data/budgets_sample.json: los 17 presupuestos de ejemplo del programa
 - Dockerfile y docker-compose.yml: la API en el servicio ai_service y Postgres con pgvector en postgres

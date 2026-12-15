@@ -68,6 +68,10 @@ class IngestResponse(BaseModel):
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
     k: int = Field(default=5, ge=1, le=50)
+    # Session 10: "vector" (cosine only) or "hybrid" (vector + keywords fused with RRF)
+    mode: Literal["vector", "hybrid"] = "vector"
+    # Session 10: recall the top recall_k candidates and let the cross-encoder keep the best k
+    rerank: bool = False
 
 
 class SearchResult(BaseModel):

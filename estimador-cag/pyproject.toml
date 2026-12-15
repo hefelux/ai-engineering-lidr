@@ -21,10 +21,12 @@ dependencies = [
     "python-docx>=1.2.0",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.32",
+    "sentence-transformers>=3.0",
     "sqlalchemy[asyncio]>=2.0",
     "streamlit>=1.66.1",
     "structlog>=26.1.0",
     "tiktoken>=0.7.0",
+    "torch>=2.4",
     "uvicorn[standard]>=0.54.0",
 ]
 
@@ -37,3 +39,12 @@ dev = [
 [tool.uv]
 package = false
 
+
+# On Linux (Docker) install the CPU-only PyTorch build: the reranker runs on CPU
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
